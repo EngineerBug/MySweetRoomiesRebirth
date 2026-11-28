@@ -17,6 +17,13 @@ arctic.50
 - Android APK
 - Vibe coded
 
+### Imediate TODO List
+
+1. Get charecters appearing in prologue
+2. Get their heads attached to their bodies
+3. Give them eyes, eyebrows and mouths
+4. Get them blinking/talking
+
 ### Minimum Viable Product
 
 1. Prologue
