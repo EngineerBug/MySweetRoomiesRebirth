@@ -36,41 +36,57 @@ label prologue:
 
     play music aoi1
     none "I'm inside a college cafeteria. Everything is calm, until..."
+    show none
     pG "A truck smashed into your room!?"
     i "N-not so loud!"
     pG "Are you for real?"
     none "The girl with the loud mouth is Aoi Mizusawa."
     none "She's an upperclassman and one of my best friends."
     aoi "You, you're okay, right?"
+    hide none
     i "I'm okay, but..."
+    show none
     aoi "Yeesh... Your story's like straight out of a manga or something."
     i "You said it..."
+    hide none
     it "Hm...?"
     none "Suddenly, two other girls appear in front of me."
 
     play music aki1
+    show Aki at CENTER
     pG "..."
+    hide Aki
+    show none
     pG "... ..."
+    hide none
     it "Those two... Everybody at this school knows who those two are...!"
+    show Aki at CENTER
     aki "Aoi... What are you up to? Who's the guy?"
     none "That girl's no other than Aki Momohara."
     none "She's so cute! There isn't a single guy in the school who doesn't know her name."
+    hide Aki
+    show none
     ren "Yeah... Who's this?"
     none "And that would be Ren Kiryu. She has curves that won't quit and a brain to boot."
     none "She's beyond the reach of any normal guy."
+    hide none
     
     play music aoi1
+    show none
     aoi "Hm? Something wrong?"
     i "Huh? Oh, no... It's nothing."
     none "I take my eyes off the other girls and continue my story."
+    hide none
     i "Ahh... Where am I going to live now...?"
     none "Then..."
+    show none
     aoi "..."
     i "...Hm?"
     none "Aoi just stares at my face for a few moments."
     aoi "Hmm... I bet you'd be okay there!"
     aoi "Leave it to me! I know just the place! I'll introduce you!"
     i "What do you mean by that?"
+    hide none
     
     $ sceneSet("bg famille_front_outside_morning")
     play music common
@@ -109,6 +125,7 @@ label prologue:
     i "N-no! You've got it all wrong...!"
 
     $ sceneSet("bg famille_livingroom_light")
+    show Aki at CENTER
     aki "What's wrong, Mitsuka?"
     none "Someone else enters the living room."
     i "Hey, aren't you...?"
@@ -122,6 +139,7 @@ label prologue:
     i "Whoa! Whaaa!!!"
 
     $ sceneSet("bg famille_front_inside_light")
+    show none
     none "She marches towards me."
     none "Seeing the fire in her eyes, I run for the door..."
     none "*Click!*"
@@ -137,9 +155,11 @@ label prologue:
     it "Another girl? Where did she come from...?"
     pG "Uh, hey? Aren't you Aoi's friend...?"
     none "Just then..."
+    show Aki at CENTER
     aki "I'm not going to let you get away, you pervert!"
     i "Whaaa!"
     i "I-I-I'm sorry! I didn't mean anything!"
+    show none
     pG "Huh? Oh..."
     none "Reminded of the danger that was approaching, I make a break for it."
     it "Where can I go!? ...Oh!"

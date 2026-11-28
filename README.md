@@ -12,3 +12,8 @@ Join the community: https://discord.gg/SzWzQR4Wc
 
 ### Code Structure
 
+### Wikis
+
+[Displaying Images](https://www.renpy.org/doc/html/displaying_images.html)
+- Switching images
+- Image layers
