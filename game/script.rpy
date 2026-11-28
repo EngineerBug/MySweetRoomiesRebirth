@@ -6,12 +6,16 @@ define mitsuka = Character("Mitsuka", window_background="gui/textboxP.png", what
 define sayaka = Character("Sayaka", window_background="gui/textboxP.png", what_prefix="\"", what_suffix="\"")
 define misaki = Character("Misaki", window_background="gui/textboxP.png", what_prefix="\"", what_suffix="\"")
 
+transform CENTER:
+    xalign 0.5
+    yalign 0.5
+    zoom 0.5
+
 init python:
     def sceneSet(background, transition=False):
         renpy.scene()
         renpy.show(background, at_list=[top])
-        renpy.show("tb textarea")
 
 label start:
-    jump prologue
+    jump debug
     return

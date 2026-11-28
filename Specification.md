@@ -31,6 +31,7 @@ arctic.50
 3. Eye animations
 4. Music/sound effects
 5. Backgrounds
+5. Low-res charecter models
 6. Charecters
 
 ### Expanded Scope
@@ -41,3 +42,4 @@ arctic.50
 4. Gallery
 5. Charecter costumes
 7. Voice acting
+High-res charecter models
