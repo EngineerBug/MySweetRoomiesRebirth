@@ -15,6 +15,7 @@ init python:
     def sceneSet(background, transition=False):
         renpy.scene()
         renpy.show(background, at_list=[top])
+        renpy.show("tb textarea", layer='dialogue-box')
 
 label start:
     jump debug
