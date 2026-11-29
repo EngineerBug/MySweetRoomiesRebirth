@@ -19,10 +19,20 @@ arctic.50
 
 ### Imediate TODO List
 
-1. Get charecters appearing in prologue
-2. Get their heads attached to their bodies
-3. Give them eyes, eyebrows and mouths
-4. Get them blinking/talking
+1. [X] Get charecters appearing in prologue
+2. [X] Get their heads attached to their bodies
+3. [X] Give them eyes, eyebrows and mouths
+4. [X] Get them blinking
+5. [ ] Get them talking
+
+1. Create default sprites for all main charecters
+    - Aoi
+    - Sayaka
+    - Misaki
+    - Mitsuka
+    - Ren
+2. Get all default sprites talking in the prologue
+3. Add options button over gear icon
 
 ### Minimum Viable Product
 
