@@ -39,6 +39,34 @@ image Aki_speaking:
     "mouth_default"
     repeat 3
 
+transform AKI_MOUTH_POSITION:
+    xanchor 0.5
+    xpos 0.61
+    yanchor 0.5
+    ypos 0.31
+    zoom 0.8
+
+transform AKI_CENTER:
+    xanchor 0.5
+    xpos 0.5
+    yanchor 0.5
+    ypos 0.65
+    zoom 0.8
+
+transform AKI_LEFT:
+    xanchor 0.3
+    xpos 0
+    yanchor 0.5
+    ypos 0.65
+    zoom 0.8
+
+transform AKI_RIGHT:
+    xanchor 0.7
+    xpos 1.0
+    yanchor 0.5
+    ypos 0.65
+    zoom 0.8
+
 layeredimage Aki:
     group outfit_group:
         attribute default_outfit default:
@@ -48,7 +76,7 @@ layeredimage Aki:
             "Aki_head_default"
     group mouth_group:
         attribute default_mouth default:
-            "Aki_speaking"
+            "Aki_speaking" at AKI_MOUTH_POSITION
     group eyes_group:
         attribute default_eyes default:
             "Aki_eyes_blink"

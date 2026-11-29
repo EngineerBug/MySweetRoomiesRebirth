@@ -30,7 +30,7 @@ image ren_eyes_blink:
     'ren_eyes_default'
     repeat
 
-image ren_sperenng:
+image ren_speaking:
     'mouth_default'
     pause 0.25
     'mouth_opening'
@@ -42,9 +42,34 @@ image ren_sperenng:
     'mouth_default'
     repeat 3
 
-transform MOUTH_POSITION:
-    xalign 0.5
-    yalign 0.5
+transform REN_MOUTH_POSITION:
+    xanchor 0.5
+    yanchor 0.5
+    xpos 0.36
+    ypos 0.22
+    zoom 0.7
+    rotate 10
+
+transform REN_CENTER:
+    xanchor 0.5
+    xpos 0.5
+    yanchor 0.5
+    ypos 0.7
+    zoom 0.9
+
+transform REN_LEFT:
+    xanchor 0.1
+    xpos 0
+    yanchor 0.5
+    ypos 0.7
+    zoom 0.9
+
+transform REN_RIGHT:
+    xanchor 0.9
+    xpos 1.0
+    yanchor 0.5
+    ypos 0.8
+    zoom 0.9
 
 layeredimage Ren:
     group outfit_group:
@@ -55,7 +80,7 @@ layeredimage Ren:
             'ren_head_default'
     group mouth_group:
         attribute default_mouth default:
-            'ren_sperenng' at MOUTH_POSITION
+            'ren_speaking' at REN_MOUTH_POSITION
     group eyes_group:
         attribute default_eyes default:
             'ren_eyes_blink'
