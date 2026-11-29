@@ -1,9 +1,6 @@
 # This file defines all the logic for ren's sprite.
 # In future will contain costume and hair-style logic ect.
 
-# python:
-#     CHARECTER_NAME = 'ren'
-
 image ren_outfit_autumn = 'images/characters/ren/outfits/ren_outfit_autumn.png'
 
 image ren_head_default = 'images/characters/ren/heads/ren_head_default.png'
@@ -62,14 +59,14 @@ transform REN_LEFT:
     xpos 0
     yanchor 0.5
     ypos 0.7
-    zoom 0.9
+    zoom 0.8
 
 transform REN_RIGHT:
     xanchor 0.9
     xpos 1.0
     yanchor 0.5
     ypos 0.8
-    zoom 0.9
+    zoom 0.8
 
 layeredimage Ren:
     group outfit_group:

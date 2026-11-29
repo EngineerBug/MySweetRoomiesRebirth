@@ -6,11 +6,6 @@ define mitsuka = Character("Mitsuka", window_background="gui/textboxP.png", what
 define sayaka = Character("Sayaka", window_background="gui/textboxP.png", what_prefix="\"", what_suffix="\"")
 define misaki = Character("Misaki", window_background="gui/textboxP.png", what_prefix="\"", what_suffix="\"")
 
-transform AKI_CENTER:
-    xalign 0.5
-    yalign -0.5
-    zoom 0.8
-
 init python:
     # We define this here so that we don't have to repeatedly specify the bg and text area
     def sceneSet(background, transition=False):
@@ -19,5 +14,5 @@ init python:
         renpy.show("tb textarea", layer='dialogue-box')
 
 label start:
-    jump debug
+    jump prologue
     return

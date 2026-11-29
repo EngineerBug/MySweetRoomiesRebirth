@@ -53,23 +53,23 @@ label prologue:
     none "Suddenly, two other girls appear in front of me."
 
     play music aki1
-    show Aki at CENTER
+    show Aki at AKI_CENTER
     pG "..."
     hide Aki
-    show none
+    show Ren at REN_CENTER
     pG "... ..."
-    hide none
+    hide Ren
     it "Those two... Everybody at this school knows who those two are...!"
-    show Aki at CENTER
+    show Aki at AKI_CENTER
     aki "Aoi... What are you up to? Who's the guy?"
     none "That girl's no other than Aki Momohara."
     none "She's so cute! There isn't a single guy in the school who doesn't know her name."
     hide Aki
-    show none
+    show Ren at REN_CENTER
     ren "Yeah... Who's this?"
     none "And that would be Ren Kiryu. She has curves that won't quit and a brain to boot."
     none "She's beyond the reach of any normal guy."
-    hide none
+    hide Ren
     
     play music aoi1
     show none
@@ -125,7 +125,7 @@ label prologue:
     i "N-no! You've got it all wrong...!"
 
     $ sceneSet("bg famille_livingroom_light")
-    show Aki at CENTER
+    show Aki at AKI_CENTER
     aki "What's wrong, Mitsuka?"
     none "Someone else enters the living room."
     i "Hey, aren't you...?"
@@ -139,7 +139,7 @@ label prologue:
     i "Whoa! Whaaa!!!"
 
     $ sceneSet("bg famille_front_inside_light")
-    show none
+    show Aki at AKI_CENTER
     none "She marches towards me."
     none "Seeing the fire in her eyes, I run for the door..."
     none "*Click!*"
@@ -155,7 +155,7 @@ label prologue:
     it "Another girl? Where did she come from...?"
     pG "Uh, hey? Aren't you Aoi's friend...?"
     none "Just then..."
-    show Aki at CENTER
+    show Aki at AKI_CENTER
     aki "I'm not going to let you get away, you pervert!"
     i "Whaaa!"
     i "I-I-I'm sorry! I didn't mean anything!"
@@ -167,7 +167,7 @@ label prologue:
     it "Let's try over there!"
     none "*Whoosh!*"
 
-    $ sceneSet("bg famille_restroom_light")
+    $ sceneSet("bg famille_restroom_light") # TODO add Ren
     stop music
     ren "... ..."
     i "...Uh?"

@@ -58,14 +58,14 @@ transform AKI_LEFT:
     xpos 0
     yanchor 0.5
     ypos 0.65
-    zoom 0.8
+    zoom 0.7
 
 transform AKI_RIGHT:
     xanchor 0.7
     xpos 1.0
     yanchor 0.5
     ypos 0.65
-    zoom 0.8
+    zoom 0.7
 
 layeredimage Aki:
     group outfit_group:
