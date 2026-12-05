@@ -13,3 +13,16 @@ image speaking:
     pause 0.05
     'mouth_default'
     repeat 3
+
+# TODO: fix or replace
+# transform parameterisedSpeaking(mouth_texture='mouth_default', mouth_count=0):
+#     repeat mouth_count:
+#         mouth_texture
+#         pause 0.25
+#         'mouth_opening'
+#         pause 0.05
+#         'mouth_open'
+#         pause 0.15
+#         'mouth_opening'
+#         pause 0.05
+#         mouth_texture

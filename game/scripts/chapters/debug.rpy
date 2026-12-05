@@ -1,5 +1,6 @@
 label debug:
     $ sceneSet("bg prologue_1")
-    show Aki at AKI_RIGHT
-    show Ren at REN_LEFT
-    none "\"This screen is for testing!\""
+    $ sayaka.show(SAYAKA_RIGHT) # closed mouth
+    $ ren.show(REN_LEFT) # closed mouth
+    # add mouth and generate
+    $ ren.say("\"This screen is for testing!\"")
