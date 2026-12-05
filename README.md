@@ -25,7 +25,7 @@ If your talented enough, making sprites from scratch would be amazing! (We don't
 
 Entusiatic Fans with a lot of Patience:
 
-We need people to put togeather the story. (Not quite yet, because we're still working stuff out). But when we're ready to roll, take a chapter, turn it into a Renpy script and submit a pull request for review.
+We need people to put togeather the story. Take a chapter, turn it into a Renpy script and submit a pull request for review.
 
 ### Setup
 
