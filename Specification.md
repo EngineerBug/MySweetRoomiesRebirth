@@ -17,23 +17,6 @@ arctic.50
 - Android APK
 - Vibe coded
 
-### Imediate TODO List
-
-1. [X] Get charecters appearing in prologue
-2. [X] Get their heads attached to their bodies
-3. [X] Give them eyes, eyebrows and mouths
-4. [X] Get them blinking
-5. [ ] Get them talking
-
-1. Create default sprites for all main charecters
-    - Aoi
-    - Sayaka
-    - Misaki
-    - Mitsuka
-    - Ren
-2. Get all default sprites talking in the prologue
-3. Add options button over gear icon
-
 ### Minimum Viable Product
 
 1. Prologue
@@ -41,8 +24,8 @@ arctic.50
 3. Eye animations
 4. Music/sound effects
 5. Backgrounds
-5. Low-res charecter models
-6. Charecters
+5. Low-res character models
+6. Characters
 
 ### Expanded Scope
 
@@ -50,6 +33,35 @@ arctic.50
 2. Main menu
 3. Chapter select
 4. Gallery
-5. Charecter costumes
+5. Character costumes
 7. Voice acting
-High-res charecter models
+High-res character models
+
+### Imediate TODO List
+
+1. [X] Get characters appearing in prologue
+2. [X] Get their heads attached to their bodies
+3. [X] Give them eyes, eyebrows and mouths
+4. [X] Get them blinking
+5. [X] Get them talking
+
+1. [ ] Create default sprites for all main characters
+    - [ ] Aoi
+    - [X] Sayaka
+    - [ ] Misaki
+    - [ ] Mitsuka
+    - [X] Ren
+    - [ ] Aki
+2. [ ] Get all default sprites talking in the prologue
+3. [ ] Add options button over gear icon
+
+1. Put togeather main menu
+
+Name|Height
+|---|---|
+Misaki|166cm
+Sayaka|164cm
+Ren|162cm
+Aoi|160cm
+Mitsuka|156cm
+Aki|154cm

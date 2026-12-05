@@ -153,7 +153,7 @@ define config.save_directory = "MySweetRoomiesRebirth-1795675923"
 define config.window_icon = "gui/window_icon.png"
 
 # This definition adds the `dialogue-box` layer to the game which contains the background for the dialogue
-# This is so that charecters appear behind it and text appears in front of it.
+# This is so that characters appear behind it and text appears in front of it.
 define config.layers = [
     'master',
     'dialogue-box',
