@@ -1,29 +1,76 @@
-# This file defines all the logic for Aoi's sprite.
+# This file defines all the logic for aoi's sprite.
 # In future will contain costume and hair-style logic ect.
 
-image Aoi_outfit_default = "images/characters/aoi/bodies/aoi_outfit_default.png"
+# CURRENTLY LOOKS LIKE REN - TODO: update texture and positioning
 
-image Aoi_head_default = "images/characters/aoi/heads/aoi_head_default.png"
+image aoi_outfit_autumn = 'images/characters/ren/outfits/ren_outfit_autumn.png'
 
-image Aoi_mouth_default = "images/characters/aoi/mouths/aoi_mouth_default.png"
+image aoi_head_default = 'images/characters/ren/heads/ren_head_default.png'
 
-image Aoi_eyes_default = "images/characters/aoi/eyes/aoi_eyes_default.png"
+image mouth_default = 'images/characters/mouths/mouth_default.png'
+image mouth_opening = 'images/characters/mouths/mouth_opening.png'
+image mouth_open = 'images/characters/mouths/mouth_open.png'
 
-image Aoi_eyebrows_default = "images/characters/aoi/eyebrows/aoi_eyebrows_default.png"
+image aoi_eyes_default = 'images/characters/ren/eyes/ren_eyes_default.png'
+image aoi_eyes_blinking = 'images/characters/ren/eyes/ren_eyes_blinking.png'
+image aoi_eyes_closed = 'images/characters/ren/eyes/ren_eyes_closed.png'
+
+image aoi_eyebrows_default = 'images/characters/ren/eyebrows/ren_eyebrows_default.png'
+
+image aoi_eyes_blink:
+    'aoi_eyes_default'
+    pause 2.0
+    'aoi_eyes_blinking'
+    pause 0.1
+    'aoi_eyes_closed'
+    pause 0.15
+    'aoi_eyes_blinking'
+    pause 0.1
+    'aoi_eyes_default'
+    repeat
+
+transform AOI_MOUTH_POSITION:
+    xanchor 0.5
+    yanchor 0.5
+    xpos 0.36
+    ypos 0.22
+    zoom 0.7
+    rotate 10
+
+transform AOI_CENTER:
+    xanchor 0.5
+    yanchor 0.5
+    xpos 0.5
+    ypos 0.65
+    zoom 0.9
+
+transform AOI_LEFT:
+    xanchor 0.1
+    yanchor 0.5
+    xpos 0
+    ypos 0.65
+    zoom 0.8
+
+transform AOI_RIGHT:
+    xanchor 0.9
+    yanchor 0.5
+    xpos 1.0
+    ypos 0.65
+    zoom 0.8
 
 layeredimage Aoi:
-    group outfit:
-        attribute outfit:
-            "Aoi_outfit_default"
-    group head:
-        attribute head:
-            "Aoi_head_default"
-    group mouth:
-        attribute mouth:
-            "Aoi_mouth_default"
-    group eyes:
-        attribute eyes:
-            "Aoi_eyes_default"
-    group eyebrows:
-        attribute eyebrows:
-            "Aoi_eyebrows_default"
+    group outfit_group:
+        attribute autumn_outfit default:
+            'aoi_outfit_autumn'
+    group head_group:
+        attribute default_head default:
+            'aoi_head_default'
+    group mouth_group:
+        attribute default_mouth default:
+            'speaking' at AOI_MOUTH_POSITION
+    group eyes_group:
+        attribute default_eyes default:
+            'aoi_eyes_blink'
+    group eyebrows_group:
+        attribute default_eyebrows default:
+            'aoi_eyebrows_default'

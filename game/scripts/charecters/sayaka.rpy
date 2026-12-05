@@ -62,9 +62,9 @@ layeredimage Sayaka:
     group head_group:
         attribute default_head default:
             'sayaka_head_default'
-    group mouth_group:
-        attribute default_mouth default:
-            'speaking' at SAYAKA_MOUTH_POSITION, 
+    # group mouth_group:
+    #     attribute default_mouth default:
+    #         'speaking' at SAYAKA_MOUTH_POSITION, 
     group eyes_group:
         attribute default_eyes default:
             'sayaka_eyes_blink'

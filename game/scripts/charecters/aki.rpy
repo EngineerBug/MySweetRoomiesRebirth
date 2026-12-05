@@ -1,6 +1,8 @@
 # This file defines all the logic for Aki's sprite.
 # In future will contain costume and hair-style logic ect.
 
+# TODO: update outdated texture
+
 image Aki_outfit_default = "images/characters/aki/outfits/aki_outfit_default.png"
 
 image Aki_head_default = "images/characters/aki/heads/aki_head_default.png"
