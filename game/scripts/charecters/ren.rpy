@@ -63,7 +63,7 @@ layeredimage Ren:
         attribute not_speaking default:
             'not_speaking' at REN_MOUTH_POSITION,
         attribute speaking:
-            'speaking' at REN_MOUTH_POSITION,
+            'speaking' at REN_MOUTH_POSITION,  
     group eyes_group:
         attribute default_eyes default:
             'ren_eyes_blink'

@@ -15,5 +15,5 @@ init python:
         renpy.show("tb textarea", layer='dialogue-box')
 
 label start:
-    jump debug
+    jump prologue
     return

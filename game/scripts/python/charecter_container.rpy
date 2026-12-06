@@ -1,7 +1,14 @@
 init python:
     class CharacterContainer:
         def __init__(self, name, default_position, sprite_name=None):
-            self.character = Character(name, callback=animate_mouth(name), window_background="gui/textboxP.png", what_prefix="\"", what_suffix="\"")
+            character_options = {
+                "window_background": "gui/textboxP.png",
+                "what_prefix": "\"",
+                "what_suffix": "\"",
+            }
+            self.character = Character(name, callback=animate_mouth(name), **character_options)
+            self.unknown_character = Character("???", callback=animate_mouth(name), **character_options)
+            self.no_mouth_character = Character(name, callback=animate_mouth(name, False), **character_options)
             self.default_position = default_position
             if sprite_name == None:
                 self.sprite = name
@@ -25,3 +32,12 @@ init python:
 
         def say(self, dialogue):
             renpy.say(self.character, dialogue)
+
+        # For during the prologue so the sprites speak
+        # TODO: move to prologue
+        def say_as_unknown(self, dialogue):
+            renpy.say(self.unknown_character, dialogue)
+
+        # Does not move the sprite's mouth when the character says nothing, e.g. '...'
+        def speak_without_mouth(self, dialogue):
+            renpy.say(self.no_mouth_character, dialogue)
