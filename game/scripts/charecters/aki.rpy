@@ -7,10 +7,6 @@ image Aki_outfit_default = "images/characters/aki/outfits/aki_outfit_default.png
 
 image Aki_head_default = "images/characters/aki/heads/aki_head_default.png"
 
-image mouth_default = "images/characters/mouths/mouth_default.png"
-image mouth_opening = "images/characters/mouths/mouth_opening.png"
-image mouth_open = "images/characters/mouths/mouth_open.png"
-
 image Aki_eyes_default = "images/characters/aki/eyes/aki_eyes_default.png"
 image Aki_eyes_blinking = "images/characters/aki/eyes/aki_eyes_blinking.png"
 image Aki_eyes_closed = "images/characters/aki/eyes/aki_eyes_closed.png"
@@ -65,7 +61,9 @@ layeredimage Aki:
         attribute default_head default:
             "Aki_head_default"
     group mouth_group:
-        attribute default_mouth default:
+        attribute not_speaking default:
+            "not_speaking" at AKI_MOUTH_POSITION
+        attribute speaking:
             "speaking" at AKI_MOUTH_POSITION
     group eyes_group:
         attribute default_eyes default:

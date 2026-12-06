@@ -7,10 +7,6 @@ image aoi_outfit_autumn = 'images/characters/ren/outfits/ren_outfit_autumn.png'
 
 image aoi_head_default = 'images/characters/ren/heads/ren_head_default.png'
 
-image mouth_default = 'images/characters/mouths/mouth_default.png'
-image mouth_opening = 'images/characters/mouths/mouth_opening.png'
-image mouth_open = 'images/characters/mouths/mouth_open.png'
-
 image aoi_eyes_default = 'images/characters/ren/eyes/ren_eyes_default.png'
 image aoi_eyes_blinking = 'images/characters/ren/eyes/ren_eyes_blinking.png'
 image aoi_eyes_closed = 'images/characters/ren/eyes/ren_eyes_closed.png'
@@ -66,7 +62,9 @@ layeredimage Aoi:
         attribute default_head default:
             'aoi_head_default'
     group mouth_group:
-        attribute default_mouth default:
+        attribute not_speaking default:
+            'not_speaking' at AOI_MOUTH_POSITION
+        attribute speaking:
             'speaking' at AOI_MOUTH_POSITION
     group eyes_group:
         attribute default_eyes default:

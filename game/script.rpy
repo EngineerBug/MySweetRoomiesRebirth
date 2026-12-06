@@ -1,10 +1,4 @@
-﻿define narrator = Character("", window_background="gui/textbox.png") 
-# define aoi = Character("Aoi", window_background="gui/textboxP.png", what_prefix="\"", what_suffix="\"")
-# define aki = Character("Aki", window_background="gui/textboxP.png", what_prefix="\"", what_suffix="\"")
-# define ren = Character("Ren", window_background="gui/textboxP.png", what_prefix="\"", what_suffix="\"")
-# define mitsuka = Character("Mitsuka", window_background="gui/textboxP.png", what_prefix="\"", what_suffix="\"")
-# define sayaka = Character("Sayaka", window_background="gui/textboxP.png", what_prefix="\"", what_suffix="\"")
-# define misaki = Character("Misaki", window_background="gui/textboxP.png", what_prefix="\"", what_suffix="\"")
+﻿define narrator = Character("", window_background="gui/textbox.png")
 
 default misaki = CharacterContainer("Misaki", MISAKI_CENTER)
 default aoi = CharacterContainer("Aoi", AOI_CENTER)
@@ -21,6 +15,5 @@ init python:
         renpy.show("tb textarea", layer='dialogue-box')
 
 label start:
-
     jump debug
     return

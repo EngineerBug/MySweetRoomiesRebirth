@@ -7,10 +7,6 @@ image misaki_outfit_autumn = 'images/characters/ren/outfits/ren_outfit_autumn.pn
 
 image misaki_head_default = 'images/characters/ren/heads/ren_head_default.png'
 
-image mouth_default = 'images/characters/mouths/mouth_default.png'
-image mouth_opening = 'images/characters/mouths/mouth_opening.png'
-image mouth_open = 'images/characters/mouths/mouth_open.png'
-
 image misaki_eyes_default = 'images/characters/ren/eyes/ren_eyes_default.png'
 image misaki_eyes_blinking = 'images/characters/ren/eyes/ren_eyes_blinking.png'
 image misaki_eyes_closed = 'images/characters/ren/eyes/ren_eyes_closed.png'
@@ -66,7 +62,9 @@ layeredimage Misaki:
         attribute default_head default:
             'misaki_head_default'
     group mouth_group:
-        attribute default_mouth default:
+        attribute not_speaking default:
+            'not_speaking' at MISAKI_MOUTH_POSITION
+        attribute speaking:
             'speaking' at MISAKI_MOUTH_POSITION
     group eyes_group:
         attribute default_eyes default:

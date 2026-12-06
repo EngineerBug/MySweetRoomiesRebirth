@@ -5,10 +5,6 @@ image sayaka_outfit_autumn = 'images/characters/sayaka/outfits/sayaka_outfit_aut
 
 image sayaka_head_default = 'images/characters/sayaka/heads/sayaka_head_default.png'
 
-image mouth_default = 'images/characters/mouths/mouth_default.png'
-image mouth_opening = 'images/characters/mouths/mouth_opening.png'
-image mouth_open = 'images/characters/mouths/mouth_open.png'
-
 image sayaka_eyes_default = 'images/characters/sayaka/eyes/sayaka_eyes_default.png'
 image sayaka_eyes_blinking = 'images/characters/sayaka/eyes/sayaka_eyes_blinking.png'
 image sayaka_eyes_closed = 'images/characters/sayaka/eyes/sayaka_eyes_closed.png'
@@ -17,13 +13,13 @@ image sayaka_eyebrows_default = 'images/characters/sayaka/eyebrows/sayaka_eyebro
 
 image sayaka_eyes_blink:
     'sayaka_eyes_default'
-    pause 2.0
+    pause 1.7
     'sayaka_eyes_blinking'
-    pause 0.1
+    pause 0.05
     'sayaka_eyes_closed'
     pause 0.15
     'sayaka_eyes_blinking'
-    pause 0.1
+    pause 0.05
     'sayaka_eyes_default'
     repeat
 
@@ -62,9 +58,11 @@ layeredimage Sayaka:
     group head_group:
         attribute default_head default:
             'sayaka_head_default'
-    # group mouth_group:
-    #     attribute default_mouth default:
-    #         'speaking' at SAYAKA_MOUTH_POSITION, 
+    group mouth_group:
+        attribute not_speaking default:
+            'not_speaking' at SAYAKA_MOUTH_POSITION,
+        attribute speaking:
+            'speaking' at SAYAKA_MOUTH_POSITION,
     group eyes_group:
         attribute default_eyes default:
             'sayaka_eyes_blink'
