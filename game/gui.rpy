@@ -89,6 +89,10 @@ define gui.title_text_size = 29
 
 ## The images used for the main and game menus.
 define gui.main_menu_background = "gui/main_menu.png"
+define gui.top_char = "gui/top_char.png"
+define gui.logo = "gui/logo.png"
+define gui.btn_start = "gui/btn_start.png"
+define gui.btn_start_active = "gui/btn_start_active.png"
 define gui.game_menu_background = "gui/game_menu.png"
 
 

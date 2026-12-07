@@ -356,26 +356,29 @@ screen main_menu():
     tag menu
 
     add gui.main_menu_background
+    add gui.top_char at topcharTransform
+    add gui.logo at logoTransform
 
-    ## This empty frame darkens the main menu.
-    frame:
-        style "main_menu_frame"
+    button:
+        xpos 55
+        ypos 905
+        xsize 610
+        ysize 119
+        
+        background gui.btn_start
+        hover_background gui.btn_start_active
+        action Start()
 
-    ## The use statement includes another screen inside this one. The actual
-    ## contents of the main menu are in the navigation screen.
-    use navigation
+transform topcharTransform:
+    on show:
+        alpha 0.0
+        pause .4
+        linear 1.9 alpha 1.0
 
-    if gui.show_name:
-
-        vbox:
-            style "main_menu_vbox"
-
-            text "[config.name!t]":
-                style "main_menu_title"
-
-            text "[config.version]":
-                style "main_menu_version"
-
+transform logoTransform:
+    xpos 424
+    alpha 0 ypos 153
+    linear 1.4 alpha 1.0 ypos 108
 
 style main_menu_frame is empty
 style main_menu_vbox is vbox
@@ -398,12 +401,6 @@ style main_menu_vbox:
 
 style main_menu_text:
     properties gui.text_properties("main_menu", accent=True)
-
-style main_menu_title:
-    properties gui.text_properties("title")
-
-style main_menu_version:
-    properties gui.text_properties("version")
 
 
 ## Game Menu screen ############################################################
