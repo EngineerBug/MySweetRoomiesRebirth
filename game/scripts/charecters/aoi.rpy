@@ -3,15 +3,17 @@
 
 # CURRENTLY LOOKS LIKE REN - TODO: update texture and positioning
 
-image aoi_outfit_autumn = 'images/characters/ren/outfits/ren_outfit_autumn.png'
+image aoi_outfit_default = 'images/characters/aoi/outfits/aoi_outfit_default.png'
 
-image aoi_head_default = 'images/characters/ren/heads/ren_head_default.png'
+image aoi_head_default = 'images/characters/aoi/heads/aoi_head_default.png'
 
-image aoi_eyes_default = 'images/characters/ren/eyes/ren_eyes_default.png'
-image aoi_eyes_blinking = 'images/characters/ren/eyes/ren_eyes_blinking.png'
-image aoi_eyes_closed = 'images/characters/ren/eyes/ren_eyes_closed.png'
+image aoi_eyes_default = 'images/characters/aoi/eyes/aoi_eyes_default.png'
+image aoi_eyes_blinking = 'images/characters/aoi/eyes/aoi_eyes_blinking.png'
+image aoi_eyes_closed = 'images/characters/aoi/eyes/aoi_eyes_closed.png'
 
-image aoi_eyebrows_default = 'images/characters/ren/eyebrows/ren_eyebrows_default.png'
+image aoi_eyebrows_default = 'images/characters/aoi/eyebrows/aoi_eyebrows_default.png'
+
+image aoi_body_default = 'images/characters/aoi/bodies/aoi_body_default.png'
 
 image aoi_eyes_blink:
     'aoi_eyes_default'
@@ -28,36 +30,37 @@ image aoi_eyes_blink:
 transform AOI_MOUTH_POSITION:
     xanchor 0.5
     yanchor 0.5
-    xpos 0.36
-    ypos 0.22
-    zoom 0.7
-    rotate 10
+    xpos 0.72
+    ypos 0.5
 
 transform AOI_CENTER:
     xanchor 0.5
     yanchor 0.5
     xpos 0.5
-    ypos 0.65
-    zoom 0.9
+    ypos 0.8
+    zoom 0.5
 
 transform AOI_LEFT:
-    xanchor 0.1
+    xanchor 0
     yanchor 0.5
-    xpos 0
-    ypos 0.65
-    zoom 0.8
+    xpos -0.05
+    ypos 0.7
+    zoom 0.4
 
 transform AOI_RIGHT:
-    xanchor 0.9
+    xanchor 1.0
     yanchor 0.5
     xpos 1.0
-    ypos 0.65
-    zoom 0.8
+    ypos 0.7
+    zoom 0.4
 
 layeredimage Aoi:
+    group body_group:
+        attribute default_body default:
+            'aoi_body_default' 
     group outfit_group:
-        attribute autumn_outfit default:
-            'aoi_outfit_autumn'
+        attribute default_outfit default:
+            'aoi_outfit_default'
     group head_group:
         attribute default_head default:
             'aoi_head_default'
