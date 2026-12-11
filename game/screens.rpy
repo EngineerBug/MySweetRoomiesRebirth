@@ -258,8 +258,8 @@ screen quick_menu():
 
 ## This code ensures that the quick_menu screen is displayed in-game, whenever
 ## the player has not explicitly hidden the interface.
-init python:
-    config.overlay_screens.append("quick_menu")
+# init python:
+#     config.overlay_screens.append("quick_menu")
 
 default quick_menu = True
 
@@ -276,6 +276,66 @@ style quick_button:
 
 style quick_button_text:
     properties gui.text_properties("quick_button")
+
+
+# Settings button
+screen settings_button():
+    zorder 100
+    if not main_menu:
+        button:
+            xsize 150
+            ysize 150
+            xpos 15
+            ypos 550
+            action ShowMenu("settings")
+init python:
+    config.overlay_screens.append("settings_button")
+
+screen settings():
+    add "gui/settings/settingsfilter.png"
+    add "gui/settings/menu_bg.png" at menu_bgTransform
+    
+    button:
+        xpos 75
+        ypos 775
+        xsize 130
+        ysize 130
+        
+        background "gui/settings/btn_log.png"
+        hover_background "gui/settings/btn_log_active.png"
+        action Show("history")
+
+    button:
+        xpos 222
+        ypos 775
+        xsize 130
+        ysize 130
+        
+        background "gui/settings/btn_option.png"
+        hover_background "gui/settings/btn_option_active.png"
+        action Show("preferences")
+
+    button:
+        xpos 369
+        ypos 775
+        xsize 130
+        ysize 130
+        
+        background "gui/settings/btn_auto_off.png"
+        action Return()
+
+    button:
+        xpos 516
+        ypos 775
+        xsize 130
+        ysize 130
+        
+        background "gui/settings/btn_mute_off.png"
+        action Return()
+
+transform menu_bgTransform:
+    xalign 0.5
+    ypos 750
 
 
 ################################################################################
