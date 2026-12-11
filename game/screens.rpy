@@ -62,8 +62,9 @@ style vscrollbar:
 
 style slider:
     ysize gui.slider_size
-    base_bar Frame("gui/slider/horizontal_[prefix_]bar.png", gui.slider_borders, tile=gui.slider_tile)
-    thumb "gui/slider/horizontal_[prefix_]thumb.png"
+    left_bar Frame("gui/bar/left.png", gui.bar_borders)
+    right_bar Frame("gui/bar/right.png", gui.bar_borders)
+    thumb "gui/slider/sliderThumb-hd.png"
 
 style vslider:
     xsize gui.slider_size
@@ -258,8 +259,8 @@ screen quick_menu():
 
 ## This code ensures that the quick_menu screen is displayed in-game, whenever
 ## the player has not explicitly hidden the interface.
-init python:
-    config.overlay_screens.append("quick_menu")
+# init python:
+#     config.overlay_screens.append("quick_menu")
 
 default quick_menu = True
 
@@ -277,6 +278,158 @@ style quick_button:
 style quick_button_text:
     properties gui.text_properties("quick_button")
 
+
+# Settings button
+screen settings_button():
+    zorder 100
+    if not main_menu:
+        button:
+            xsize 150
+            ysize 150
+            xpos 15
+            ypos 550
+            action ShowMenu("settings")
+init python:
+    config.overlay_screens.append("settings_button")
+
+screen settings():
+    add "gui/settings/settingsfilter.png"
+    button:
+        xsize 720
+        ysize 750
+        action Return()
+    button:
+        xsize 720
+        ysize 310
+        ypos 970
+        action Return()
+
+    add "gui/settings/menu_bg.png" at menu_bgTransform
+    
+    button:
+        xpos 75
+        ypos 775
+        xsize 130
+        ysize 130
+        
+        background "gui/settings/btn_log.png"
+        hover_background "gui/settings/btn_log_active.png"
+        action Show("history")
+
+    button:
+        xpos 222
+        ypos 775
+        xsize 130
+        ysize 130
+        
+        background "gui/settings/btn_option.png"
+        hover_background "gui/settings/btn_option_active.png"
+        # action Show("preferences")
+        action Show("options")
+
+    button:
+        xpos 369
+        ypos 775
+        xsize 130
+        ysize 130
+        
+        background "gui/settings/btn_auto_off.png"
+        action Return()
+
+    button:
+        xpos 516
+        ypos 775
+        xsize 130
+        ysize 130
+        
+        background "gui/settings/btn_mute_off.png"
+        action Return()
+
+transform menu_bgTransform:
+    xalign 0.5
+    ypos 750
+
+
+screen options():
+    add "gui/settings/bg_setting.png" at bg_settingTransform
+    
+    #Bgm setting
+    add "gui/settings/bgm.png" at bgmTransform
+    hbox:
+        xalign .5
+        ypos 522
+        xsize 518
+        ysize 20
+        add Frame("gui/slider/sliderTrack-hd.png")
+    hbox:
+        xalign .5
+        ypos 520
+        xsize 510
+        bar value Preference("music volume")
+    
+    # Sound setting
+    add "gui/settings/se_vo.png" at se_voTransform
+    hbox:
+        xalign .5
+        ypos 667
+        xsize 518
+        ysize 20
+        add Frame("gui/slider/sliderTrack-hd.png")
+    hbox:
+        xalign .5
+        ypos 665
+        xsize 510
+        bar value Preference("sound volume")
+
+    # Text speed setting
+    add "gui/settings/text_speed.png" at text_speedTransform
+    hbox:
+        xalign .5
+        ypos 812
+        xsize 518
+        ysize 20
+        add Frame("gui/slider/sliderTrack-hd.png")
+    hbox:
+        xalign .5
+        ypos 810
+        xsize 510
+        bar value Preference("text speed")
+
+    # Default settings
+    button:
+        xsize 460
+        ysize 64
+        xalign .5
+        ypos 865
+        background "gui/settings/btn_reset.png"
+        hover_background "gui/settings/btn_reset_active.png"
+        action [Preference("music volume",.1), Preference("sound volume",.1), Preference("text speed",40)] 
+
+    # Close options
+    button:
+        xsize 56
+        ysize 56
+        xpos 595
+        ypos 341
+        background "gui/settings/btn_window_close.png"
+        hover_background "gui/settings/btn_window_close_active.png"
+        action Hide()
+
+transform bg_settingTransform:
+    xalign .5
+    yalign .5
+
+transform bgmTransform:
+    xalign .5
+    ypos 430
+
+transform se_voTransform:
+    xalign .5
+    ypos 575
+
+transform text_speedTransform:
+    xalign .5
+    ypos 720
 
 ################################################################################
 ## Main and Game Menu Screens
