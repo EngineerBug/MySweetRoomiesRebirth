@@ -47,10 +47,10 @@ High-res character models
 
 1. [ ] Create default sprites for all main characters
     - [ ] Aoi
-    - [X] Sayaka
+    - [ ] Sayaka
     - [ ] Misaki
     - [ ] Mitsuka
-    - [X] Ren
+    - [ ] Ren
     - [ ] Aki
 2. [ ] Get all default sprites talking in the prologue
 3. [ ] Add options button over gear icon

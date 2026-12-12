@@ -90,6 +90,7 @@ label prologue:
     
     $ sceneSet("bg famille_front_outside_morning")
     play music common
+    $ aoi.show()
     narrator "After my classes are over, I meet up with Aoi, and she starts to lead me somewhere."
     $ aoi.say("Here we are! Check it out!")
     player "...!?"
@@ -101,6 +102,7 @@ label prologue:
     narrator "Dumbfounded, I'm led into the living room."
     $ aoi.say("Wait here, okay?")
     player "W-wait!"
+    $ aoi.hide()
     player_thought "She's gone..."
     narrator "I'm left behind in a strange house without the faintest clue of what's happening."
     player_thought "Hm...?"
@@ -111,6 +113,7 @@ label prologue:
     narrator "On the other side of that window, a cute girl squatting next to a flower bed."
     
     $ sceneSet("bg famille_garden_morning")
+    $ mitsuka.show()
     unknown_character "～♪ ～♪"
     unknown_character "What should I make for supper tonight?"
     narrator "Just then, she turns her head towards me."
@@ -123,6 +126,7 @@ label prologue:
     play music kensou
     player_thought "Whaaaaa!?"
     player "N-no! You've got it all wrong...!"
+    $ mitsuka.hide()
 
     $ sceneSet("bg famille_livingroom_light")
     $ aki.show()
