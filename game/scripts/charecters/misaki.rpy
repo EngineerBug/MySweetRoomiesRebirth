@@ -1,17 +1,15 @@
 # This file defines all the logic for misaki's sprite.
 # In future will contain costume and hair-style logic ect.
 
-# CURRENTLY LOOKS LIKE REN - TODO: update texture and positioning
+image misaki_outfit_autumn = 'images/characters/misaki/outfits/misaki_outfit_autumn.png'
 
-image misaki_outfit_autumn = 'images/characters/ren/outfits/ren_outfit_autumn.png'
+image misaki_head_default = 'images/characters/misaki/heads/misaki_head_default.png'
 
-image misaki_head_default = 'images/characters/ren/heads/ren_head_default.png'
+image misaki_eyes_default = 'images/characters/misaki/eyes/misaki_eyes_default.png'
+image misaki_eyes_blinking = 'images/characters/misaki/eyes/misaki_eyes_blinking.png'
+image misaki_eyes_closed = 'images/characters/misaki/eyes/misaki_eyes_closed.png'
 
-image misaki_eyes_default = 'images/characters/ren/eyes/ren_eyes_default.png'
-image misaki_eyes_blinking = 'images/characters/ren/eyes/ren_eyes_blinking.png'
-image misaki_eyes_closed = 'images/characters/ren/eyes/ren_eyes_closed.png'
-
-image misaki_eyebrows_default = 'images/characters/ren/eyebrows/ren_eyebrows_default.png'
+image misaki_eyebrows_default = 'images/characters/misaki/eyebrows/misaki_eyebrows_default.png'
 
 image misaki_eyes_blink:
     'misaki_eyes_default'
@@ -28,31 +26,29 @@ image misaki_eyes_blink:
 transform MISAKI_MOUTH_POSITION:
     xanchor 0.5
     yanchor 0.5
-    xpos 0.36
-    ypos 0.22
-    zoom 0.7
-    rotate 10
+    xpos 0.69
+    ypos 0.33
 
 transform MISAKI_CENTER:
     xanchor 0.5
     yanchor 0.5
     xpos 0.5
-    ypos 0.65
-    zoom 0.9
+    ypos 0.6
+    zoom 0.65
 
 transform MISAKI_LEFT:
     xanchor 0.1
     yanchor 0.5
     xpos 0
-    ypos 0.65
-    zoom 0.8
+    ypos 0.7
+    zoom 0.55
 
 transform MISAKI_RIGHT:
     xanchor 0.9
     yanchor 0.5
     xpos 1.0
-    ypos 0.65
-    zoom 0.8
+    ypos 0.7
+    zoom 0.55
 
 layeredimage Misaki:
     group outfit_group:
