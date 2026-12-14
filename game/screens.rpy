@@ -300,8 +300,9 @@ transform menu_bgTransform:
 
 
 screen options():
+    modal True
     add "gui/settings/bg_setting.png" at bg_settingTransform
-    
+
     #Bgm setting
     add "gui/settings/bgm.png" at bgmTransform
     hbox:
@@ -956,85 +957,49 @@ style slider_vbox:
 ## https://www.renpy.org/doc/html/history.html
 
 screen history():
-
-    tag menu
-
-    ## Avoid predicting this screen, as it can be very large.
     predict False
+    modal True
+    add "gui/settings/bg_log.png" at bg_logTransform
+    button:
+        xsize 56
+        ysize 56
+        xpos 616
+        ypos 277
+        background "gui/settings/btn_window_close.png"
+        hover_background "gui/settings/btn_window_close_active.png"
+        action Hide()
 
-    use game_menu(_("History"), scroll=("vpgrid" if gui.history_height else "viewport"), yinitial=1.0, spacing=gui.history_spacing):
+    viewport:
+        xsize 620
+        ysize 820
+        xalign .5
+        ypos 380
+        mousewheel True
+        draggable True
+        vbox:
+            for h in reversed(_history_list):
+                window:
+                    xsize 620
+                    ysize 290
+                    background "gui/settings/log_box_bg.png"
+                    padding (10,10)
+                    if h.who:
+                        text h.who:
+                            substitute False
 
-        style_prefix "history"
-
-        for h in _history_list:
-
-            window:
-
-                ## This lays things out properly if history_height is None.
-                has fixed:
-                    yfit True
-
-                if h.who:
-
-                    label h.who:
-                        style "history_name"
+                    $ what = renpy.filter_text_tags(h.what, allow=gui.history_allow_tags)
+                    text what:
+                        xpos 5
+                        ypos (50 if h.who else 5)
                         substitute False
-
-                        ## Take the color of the who text from the Character, if
-                        ## set.
-                        if "color" in h.who_args:
-                            text_color h.who_args["color"]
-
-                $ what = renpy.filter_text_tags(h.what, allow=gui.history_allow_tags)
-                text what:
-                    substitute False
-
-        if not _history_list:
-            label _("The dialogue history is empty.")
-
+                
+transform bg_logTransform:
+    xalign .5
+    ypos 257
 
 ## This determines what tags are allowed to be displayed on the history screen.
 
 define gui.history_allow_tags = { "alt", "noalt", "rt", "rb", "art" }
-
-
-style history_window is empty
-
-style history_name is gui_label
-style history_name_text is gui_label_text
-style history_text is gui_text
-
-style history_label is gui_label
-style history_label_text is gui_label_text
-
-style history_window:
-    xfill True
-    ysize gui.history_height
-
-style history_name:
-    xpos gui.history_name_xpos
-    xanchor gui.history_name_xalign
-    ypos gui.history_name_ypos
-    xsize gui.history_name_width
-
-style history_name_text:
-    min_width gui.history_name_width
-    textalign gui.history_name_xalign
-
-style history_text:
-    xpos gui.history_text_xpos
-    ypos gui.history_text_ypos
-    xanchor gui.history_text_xalign
-    xsize gui.history_text_width
-    min_width gui.history_text_width
-    textalign gui.history_text_xalign
-    layout ("subtitle" if gui.history_text_xalign else "tex")
-
-style history_label:
-    xfill True
-
-style history_label_text:
-    xalign 0.5
 
 
 ## Help screen #################################################################
