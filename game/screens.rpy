@@ -231,54 +231,6 @@ style choice_button_text is default:
     properties gui.text_properties("choice_button")
 
 
-## Quick Menu screen ###########################################################
-##
-## The quick menu is displayed in-game to provide easy access to the out-of-game
-## menus.
-
-screen quick_menu():
-
-    ## Ensure this appears on top of other screens.
-    zorder 100
-
-    if quick_menu:
-
-        hbox:
-            style_prefix "quick"
-            style "quick_menu"
-
-            textbutton _("Back") action Rollback()
-            textbutton _("History") action ShowMenu('history')
-            textbutton _("Skip") action Skip() alternate Skip(fast=True, confirm=True)
-            textbutton _("Auto") action Preference("auto-forward", "toggle")
-            textbutton _("Save") action ShowMenu('save')
-            textbutton _("Q.Save") action QuickSave()
-            textbutton _("Q.Load") action QuickLoad()
-            textbutton _("Prefs") action ShowMenu('preferences')
-
-
-## This code ensures that the quick_menu screen is displayed in-game, whenever
-## the player has not explicitly hidden the interface.
-# init python:
-#     config.overlay_screens.append("quick_menu")
-
-default quick_menu = True
-
-style quick_menu is hbox
-style quick_button is default
-style quick_button_text is button_text
-
-style quick_menu:
-    xalign 0.5
-    yalign 1.0
-
-style quick_button:
-    properties gui.button_properties("quick_button")
-
-style quick_button_text:
-    properties gui.text_properties("quick_button")
-
-
 # Settings button
 screen settings_button():
     zorder 100
@@ -289,8 +241,6 @@ screen settings_button():
             xpos 15
             ypos 550
             action ShowMenu("settings")
-init python:
-    config.overlay_screens.append("settings_button")
 
 screen settings():
     add "gui/settings/settingsfilter.png"
@@ -324,7 +274,6 @@ screen settings():
         
         background "gui/settings/btn_option.png"
         hover_background "gui/settings/btn_option_active.png"
-        # action Show("preferences")
         action Show("options")
 
     button:
@@ -364,7 +313,7 @@ screen options():
     hbox:
         xalign .5
         ypos 520
-        xsize 510
+        xsize 505
         bar value Preference("music volume")
     
     # Sound setting
@@ -378,7 +327,7 @@ screen options():
     hbox:
         xalign .5
         ypos 665
-        xsize 510
+        xsize 505
         bar value Preference("sound volume")
 
     # Text speed setting
@@ -392,7 +341,7 @@ screen options():
     hbox:
         xalign .5
         ypos 810
-        xsize 510
+        xsize 505
         bar value Preference("text speed")
 
     # Default settings
