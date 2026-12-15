@@ -62,8 +62,9 @@ style vscrollbar:
 
 style slider:
     ysize gui.slider_size
-    base_bar Frame("gui/slider/horizontal_[prefix_]bar.png", gui.slider_borders, tile=gui.slider_tile)
-    thumb "gui/slider/horizontal_[prefix_]thumb.png"
+    left_bar Frame("gui/bar/left.png", gui.bar_borders)
+    right_bar Frame("gui/bar/right.png", gui.bar_borders)
+    thumb "gui/slider/sliderThumb-hd.png"
 
 style vslider:
     xsize gui.slider_size
@@ -230,53 +231,155 @@ style choice_button_text is default:
     properties gui.text_properties("choice_button")
 
 
-## Quick Menu screen ###########################################################
-##
-## The quick menu is displayed in-game to provide easy access to the out-of-game
-## menus.
-
-screen quick_menu():
-
-    ## Ensure this appears on top of other screens.
+# Settings button
+screen settings_button():
     zorder 100
+    if not main_menu:
+        button:
+            xsize 150
+            ysize 150
+            xpos 15
+            ypos 550
+            action ShowMenu("settings")
 
-    if quick_menu:
+screen settings():
+    add "gui/settings/settingsfilter.png"
+    button:
+        xsize 720
+        ysize 750
+        action Return()
+    button:
+        xsize 720
+        ysize 310
+        ypos 970
+        action Return()
 
-        hbox:
-            style_prefix "quick"
-            style "quick_menu"
+    add "gui/settings/menu_bg.png" at menu_bgTransform
+    
+    button:
+        xpos 75
+        ypos 775
+        xsize 130
+        ysize 130
+        
+        background "gui/settings/btn_log.png"
+        hover_background "gui/settings/btn_log_active.png"
+        action Show("history")
 
-            textbutton _("Back") action Rollback()
-            textbutton _("History") action ShowMenu('history')
-            textbutton _("Skip") action Skip() alternate Skip(fast=True, confirm=True)
-            textbutton _("Auto") action Preference("auto-forward", "toggle")
-            textbutton _("Save") action ShowMenu('save')
-            textbutton _("Q.Save") action QuickSave()
-            textbutton _("Q.Load") action QuickLoad()
-            textbutton _("Prefs") action ShowMenu('preferences')
+    button:
+        xpos 222
+        ypos 775
+        xsize 130
+        ysize 130
+        
+        background "gui/settings/btn_option.png"
+        hover_background "gui/settings/btn_option_active.png"
+        action Show("options")
 
+    button:
+        xpos 369
+        ypos 775
+        xsize 130
+        ysize 130
+        
+        background "gui/settings/btn_auto_off.png"
+        action Return()
 
-## This code ensures that the quick_menu screen is displayed in-game, whenever
-## the player has not explicitly hidden the interface.
-init python:
-    config.overlay_screens.append("quick_menu")
+    button:
+        xpos 516
+        ypos 775
+        xsize 130
+        ysize 130
+        
+        background "gui/settings/btn_mute_off.png"
+        action Return()
 
-default quick_menu = True
-
-style quick_menu is hbox
-style quick_button is default
-style quick_button_text is button_text
-
-style quick_menu:
+transform menu_bgTransform:
     xalign 0.5
-    yalign 1.0
+    ypos 750
 
-style quick_button:
-    properties gui.button_properties("quick_button")
 
-style quick_button_text:
-    properties gui.text_properties("quick_button")
+screen options():
+    modal True
+    add "gui/settings/bg_setting.png" at bg_settingTransform
 
+    #Bgm setting
+    add "gui/settings/bgm.png" at bgmTransform
+    hbox:
+        xalign .5
+        ypos 522
+        xsize 518
+        ysize 20
+        add Frame("gui/slider/sliderTrack-hd.png")
+    hbox:
+        xalign .5
+        ypos 520
+        xsize 505
+        bar value Preference("music volume")
+    
+    # Sound setting
+    add "gui/settings/se_vo.png" at se_voTransform
+    hbox:
+        xalign .5
+        ypos 667
+        xsize 518
+        ysize 20
+        add Frame("gui/slider/sliderTrack-hd.png")
+    hbox:
+        xalign .5
+        ypos 665
+        xsize 505
+        bar value Preference("sound volume")
+
+    # Text speed setting
+    add "gui/settings/text_speed.png" at text_speedTransform
+    hbox:
+        xalign .5
+        ypos 812
+        xsize 518
+        ysize 20
+        add Frame("gui/slider/sliderTrack-hd.png")
+    hbox:
+        xalign .5
+        ypos 810
+        xsize 505
+        bar value Preference("text speed")
+
+    # Default settings
+    button:
+        xsize 460
+        ysize 64
+        xalign .5
+        ypos 865
+        background "gui/settings/btn_reset.png"
+        hover_background "gui/settings/btn_reset_active.png"
+        action [Preference("music volume",.1), Preference("sound volume",.1), Preference("text speed",40)] 
+
+    # Close options
+    button:
+        xsize 56
+        ysize 56
+        xpos 595
+        ypos 341
+        background "gui/settings/btn_window_close.png"
+        hover_background "gui/settings/btn_window_close_active.png"
+        action Hide()
+
+transform bg_settingTransform:
+    xalign .5
+    yalign .5
+
+transform bgmTransform:
+    xalign .5
+    ypos 430
+
+transform se_voTransform:
+    xalign .5
+    ypos 575
+
+transform text_speedTransform:
+    xalign .5
+    ypos 720
 
 ################################################################################
 ## Main and Game Menu Screens
@@ -854,85 +957,49 @@ style slider_vbox:
 ## https://www.renpy.org/doc/html/history.html
 
 screen history():
-
-    tag menu
-
-    ## Avoid predicting this screen, as it can be very large.
     predict False
+    modal True
+    add "gui/settings/bg_log.png" at bg_logTransform
+    button:
+        xsize 56
+        ysize 56
+        xpos 616
+        ypos 277
+        background "gui/settings/btn_window_close.png"
+        hover_background "gui/settings/btn_window_close_active.png"
+        action Hide()
 
-    use game_menu(_("History"), scroll=("vpgrid" if gui.history_height else "viewport"), yinitial=1.0, spacing=gui.history_spacing):
+    viewport:
+        xsize 620
+        ysize 820
+        xalign .5
+        ypos 380
+        mousewheel True
+        draggable True
+        vbox:
+            for h in reversed(_history_list):
+                window:
+                    xsize 620
+                    ysize 290
+                    background "gui/settings/log_box_bg.png"
+                    padding (10,10)
+                    if h.who:
+                        text h.who:
+                            substitute False
 
-        style_prefix "history"
-
-        for h in _history_list:
-
-            window:
-
-                ## This lays things out properly if history_height is None.
-                has fixed:
-                    yfit True
-
-                if h.who:
-
-                    label h.who:
-                        style "history_name"
+                    $ what = renpy.filter_text_tags(h.what, allow=gui.history_allow_tags)
+                    text what:
+                        xpos 5
+                        ypos (50 if h.who else 5)
                         substitute False
-
-                        ## Take the color of the who text from the Character, if
-                        ## set.
-                        if "color" in h.who_args:
-                            text_color h.who_args["color"]
-
-                $ what = renpy.filter_text_tags(h.what, allow=gui.history_allow_tags)
-                text what:
-                    substitute False
-
-        if not _history_list:
-            label _("The dialogue history is empty.")
-
+                
+transform bg_logTransform:
+    xalign .5
+    ypos 257
 
 ## This determines what tags are allowed to be displayed on the history screen.
 
 define gui.history_allow_tags = { "alt", "noalt", "rt", "rb", "art" }
-
-
-style history_window is empty
-
-style history_name is gui_label
-style history_name_text is gui_label_text
-style history_text is gui_text
-
-style history_label is gui_label
-style history_label_text is gui_label_text
-
-style history_window:
-    xfill True
-    ysize gui.history_height
-
-style history_name:
-    xpos gui.history_name_xpos
-    xanchor gui.history_name_xalign
-    ypos gui.history_name_ypos
-    xsize gui.history_name_width
-
-style history_name_text:
-    min_width gui.history_name_width
-    textalign gui.history_name_xalign
-
-style history_text:
-    xpos gui.history_text_xpos
-    ypos gui.history_text_ypos
-    xanchor gui.history_text_xalign
-    xsize gui.history_text_width
-    min_width gui.history_text_width
-    textalign gui.history_text_xalign
-    layout ("subtitle" if gui.history_text_xalign else "tex")
-
-style history_label:
-    xfill True
-
-style history_label_text:
-    xalign 0.5
 
 
 ## Help screen #################################################################

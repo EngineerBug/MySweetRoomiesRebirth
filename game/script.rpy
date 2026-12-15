@@ -13,6 +13,7 @@ init python:
         renpy.scene()
         renpy.show(background, at_list=[top])
         renpy.show("tb textarea", layer='dialogue-box')
+        config.overlay_screens.append("settings_button")
 
 label start:
     jump prologue
