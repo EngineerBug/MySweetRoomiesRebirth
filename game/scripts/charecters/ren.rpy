@@ -36,21 +36,21 @@ transform REN_CENTER:
     yanchor 0.5
     xpos 0.5
     ypos 0.65
-    zoom 0.9
+    zoom 0.8
 
 transform REN_LEFT:
     xanchor 0.1
     yanchor 0.5
     xpos 0
     ypos 0.65
-    zoom 0.8
+    zoom 0.7
 
 transform REN_RIGHT:
     xanchor 0.9
     yanchor 0.5
     xpos 1.0
     ypos 0.65
-    zoom 0.8
+    zoom 0.7
 
 layeredimage Ren:
     group outfit_group:
